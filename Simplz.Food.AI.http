@@ -1,0 +1,62 @@
+@base = http://localhost:5174
+
+GET {{base}}/healthz
+Accept: application/json
+
+###
+
+POST {{base}}/ingest?force=true
+Accept: application/json
+
+###
+
+POST {{base}}/query
+Content-Type: application/json
+
+{
+	"question": "Which nutrients are tracked for calcium?",
+	"limit": 5
+}
+
+###
+
+# Example: change @food and rerun to explore different items.
+@food = spinach
+
+POST {{base}}/query
+Content-Type: application/json
+
+{
+	"question": "List foods related to {{food}} and summarize calories, protein, fat, sugar, and iron per 100g in a concise table.",
+	"limit": 8
+}
+
+###
+
+POST {{base}}/query
+Content-Type: application/json
+
+{
+	"question": "Compare breakfast foods that include oatmeal, highlighting calories, protein, fat, sugar, and iron per serving.",
+	"limit": 6
+}
+
+###
+
+POST {{base}}/mcp
+Content-Type: application/json
+
+{
+	"jsonrpc": "2.0",
+	"id": 1,
+	"method": "call_tool",
+	"params": {
+		"name": "query",
+		"arguments": {
+			"question": "List top nutrients for eggs.",
+			"limit": 3
+		}
+	}
+}
+
+###
